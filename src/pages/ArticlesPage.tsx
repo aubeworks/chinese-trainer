@@ -161,6 +161,24 @@ export default function ArticlesPage() {
           />
         )}
 
+        {/* 学習メモ(要点・表現・通訳メモの例)。先に自分で考えられるよう、閉じた状態で出す */}
+        {article.memo && (
+          <details key={article.id} className="card" style={{ marginBottom: 16 }}>
+            <summary style={{ cursor: 'pointer', fontWeight: 700 }}>📝 要点・メモを見る</summary>
+            <div className="note-box">
+              {splitSourceLinks(article.memo).map((s, i) =>
+                s.url ? (
+                  <a key={i} href={s.url} target="_blank" rel="noopener noreferrer">
+                    {s.text}
+                  </a>
+                ) : (
+                  <span key={i}>{s.text}</span>
+                )
+              )}
+            </div>
+          </details>
+        )}
+
         {/* 段落ごと: 中国語 → ピンイン → 日本語 */}
         {!interpOpen && paragraphs.map((p, pi) => (
           <div key={pi} className="paragraph-block">

@@ -2,7 +2,7 @@
 // 原文の段落を再生 → 訳出ポーズ(模範訳は伏せる) → 模範訳の段落を再生、を段落ごとに進める。
 // 会話スクリプト(段落に話者ラベルがある長文)は「自動」で、日本側の発言は日→中、
 // 中国側の発言は中→日として出題する。
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { cancelSpeech, speakJa, speakZh } from '../services/speech'
 import { splitSentences } from '../utils'
 
@@ -14,6 +14,8 @@ export interface InterpParagraph {
 }
 
 type Direction = 'auto' | 'ja-zh' | 'zh-ja'
+/** 一度に訳す長さ: 段落の数(0 = 全文まとめて) */
+type Chunk = 1 | 2 | 0
 type Phase = 'idle' | 'speak' | 'pause' | 'confirm' | 'done'
 
 interface Props {
@@ -28,12 +30,30 @@ interface Props {
   onClose: () => void
 }
 
+/** 同じ話者の続いた段落を、size段落ずつまとめる(0 = 話者が変わるまで全部) */
+function mergeParagraphs(paragraphs: InterpParagraph[], size: Chunk): InterpParagraph[] {
+  if (size === 1) return paragraphs
+  const out: InterpParagraph[] = []
+  let n = 0
+  for (const p of paragraphs) {
+    const last = out[out.length - 1]
+    if (last && last.speaker === p.speaker && (size === 0 || n < size)) {
+      out[out.length - 1] = { ...last, zh: `${last.zh}\n${p.zh}`, ja: `${last.ja}\n${p.ja}` }
+      n++
+    } else {
+      out.push(p)
+      n = 1
+    }
+  }
+  return out
+}
+
 function sleep(ms: number): Promise<void> {
   return new Promise((r) => setTimeout(r, ms))
 }
 
 export default function ParagraphInterpreter({
-  paragraphs,
+  paragraphs: allParagraphs,
   rate,
   voiceURI,
   pauseScale,
@@ -43,6 +63,10 @@ export default function ParagraphInterpreter({
   onFinish,
   onClose,
 }: Props) {
+  const [chunk, setChunk] = useState<Chunk>(1)
+  const paragraphs = useMemo(() => mergeParagraphs(allParagraphs, chunk), [allParagraphs, chunk])
+  // 同じ話者の段落が続かない会話では、まとめる設定は意味がないので出さない
+  const canMerge = useMemo(() => mergeParagraphs(allParagraphs, 0).length < allParagraphs.length, [allParagraphs])
   const hasSpeakers = paragraphs.some((p) => p.speaker)
   const [direction, setDirection] = useState<Direction>('auto')
   const [index, setIndex] = useState(0)
@@ -167,6 +191,22 @@ export default function ParagraphInterpreter({
           <option value="ja-zh">日→中</option>
           <option value="zh-ja">中→日</option>
         </select>
+        {canMerge && (
+          <select
+            value={chunk}
+            onChange={(e) => {
+              stop()
+              setIndex(0)
+              setChunk(Number(e.target.value) as Chunk)
+            }}
+            style={{ width: 'auto' }}
+            aria-label="一度に訳す長さ"
+          >
+            <option value={1}>1段落ずつ</option>
+            <option value={2}>2段落ずつ</option>
+            <option value={0}>全文まとめて</option>
+          </select>
+        )}
         <select
           value={pauseScale}
           onChange={(e) => onPauseScaleChange(Number(e.target.value))}
@@ -206,7 +246,7 @@ export default function ParagraphInterpreter({
           {hideSource && !showTarget ? (
             <div className="ja-text">🙈 原文は非表示です</div>
           ) : (
-            <div className={ja ? 'ja-text' : 'zh-text'} style={ja ? { fontSize: '1.05rem', color: 'var(--text)' } : { fontSize: '1.2rem' }}>
+            <div className={ja ? 'ja-text' : 'zh-text'} style={{ whiteSpace: 'pre-line', ...(ja ? { fontSize: '1.05rem', color: 'var(--text)' } : { fontSize: '1.2rem' }) }}>
               {ja ? current.ja : current.zh}
             </div>
           )}
@@ -214,7 +254,7 @@ export default function ParagraphInterpreter({
           {showTarget && (
             <div
               className={ja ? 'zh-text' : 'ja-text'}
-              style={{ marginTop: 10, ...(ja ? { fontSize: '1.2rem' } : {}) }}
+              style={{ marginTop: 10, whiteSpace: 'pre-line', ...(ja ? { fontSize: '1.2rem' } : {}) }}
             >
               {ja ? current.zh : current.ja}
             </div>

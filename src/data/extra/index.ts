@@ -23,6 +23,19 @@ import { entries as libNkNewsA } from './lib-nk-news-a'
 import { entries as libNkNewsB } from './lib-nk-news-b'
 import { entries as libNkNewsC } from './lib-nk-news-c'
 import { entries as libNkNewsD } from './lib-nk-news-d'
+import { entries as libNkRawA } from './lib-nk-raw-a'
+import { entries as libNkRawB } from './lib-nk-raw-b'
+import { entries as libNkRawtalkA } from './lib-nk-rawtalk-a'
+import { entries as libNkRawtalkB } from './lib-nk-rawtalk-b'
+import { entries as libNkRawtalkC } from './lib-nk-rawtalk-c'
+import { entries as libNkRawtalkD } from './lib-nk-rawtalk-d'
+import { entries as libNkGistA } from './lib-nk-gist-a'
+import { entries as libNkGistB } from './lib-nk-gist-b'
+import { entries as libNkSpeechA } from './lib-nk-speech-a'
+import { entries as libNkSpeechB } from './lib-nk-speech-b'
+import { entries as libNkWechat } from './lib-nk-wechat'
+import { entries as libNkTravel } from './lib-nk-travel'
+import { entries as libNkPlant } from './lib-nk-plant'
 import { entries as libColloquial } from './lib-colloquial'
 import { entries as libNews } from './lib-news'
 import { entries as libChem } from './lib-chem'
@@ -110,6 +123,33 @@ export const EXTRA_PARTS: Record<string, ExtraPart[]> = {
   'lib-nk-qc': [{ key: 'x1', entries: libNkQc }],
   'lib-nk-safety': [{ key: 'x1', entries: libNkSafety }],
   'lib-nk-companies': [{ key: 'x1', entries: libNkCompanies }],
+  'lib-nk-raw': [
+    { key: 'x1a', entries: libNkRawA },
+    { key: 'x1b', entries: libNkRawB },
+  ],
+  'lib-nk-rawtalk': [
+    { key: 'x1a', entries: libNkRawtalkA },
+    { key: 'x1b', entries: libNkRawtalkB },
+    { key: 'x1c', entries: libNkRawtalkC },
+    { key: 'x1d', entries: libNkRawtalkD },
+  ],
+  'lib-nk-gist': [
+    { key: 'x1a', entries: libNkGistA },
+    { key: 'x1b', entries: libNkGistB },
+  ],
+  'lib-nk-speech': [
+    { key: 'x1a', entries: libNkSpeechA },
+    { key: 'x1b', entries: libNkSpeechB },
+  ],
+  'lib-nk-wechat': [
+    { key: 'x1', entries: libNkWechat },
+  ],
+  'lib-nk-travel': [
+    { key: 'x1', entries: libNkTravel },
+  ],
+  'lib-nk-plant': [
+    { key: 'x1', entries: libNkPlant },
+  ],
   'lib-nk-news': [
     { key: 'x1a', entries: libNkNewsA },
     { key: 'x1b', entries: libNkNewsB },

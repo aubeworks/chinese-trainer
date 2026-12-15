@@ -173,6 +173,11 @@ export default function FlashPage() {
               <div className="ja-text" style={{ marginBottom: 16 }}>
                 {current.ja}
               </div>
+              {current.memo && (
+                <div className="note-box" style={{ marginBottom: 16 }}>
+                  📝 {current.memo}
+                </div>
+              )}
               <div className="btn-row" style={{ justifyContent: 'center', marginBottom: 12 }}>
                 <button
                   type="button"

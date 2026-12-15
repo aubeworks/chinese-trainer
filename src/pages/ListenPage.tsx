@@ -168,6 +168,7 @@ export default function ListenPage() {
                 {showZh && <div className="zh-text">{current.zh}</div>}
                 {showZh && <div className="pinyin-text">{current.pinyin}</div>}
                 {showJa && <div className={showZh ? 'ja-text' : 'zh-text'}>{current.ja}</div>}
+                {showZh && showJa && current.memo && <div className="note-box">📝 {current.memo}</div>}
               </>
             )}
             <div>

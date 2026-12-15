@@ -7,8 +7,8 @@ import SourceSelector from '../components/SourceSelector'
 import EmptyState from '../components/EmptyState'
 import { useApp } from '../store/AppContext'
 import { useSourceItems } from '../hooks/useSourceItems'
+import { toPinyinChars, toPinyinCharsNumeric } from '../services/pinyin'
 import { cancelSpeech, speakZh } from '../services/speech'
-import { pinyin } from 'pinyin-pro'
 import { shuffled } from '../utils'
 import type { Item } from '../types'
 
@@ -36,8 +36,8 @@ interface Question {
 function buildQuestion(item: Item): Question | null {
   const chars = [...item.zh].filter((c) => /[一-鿿]/.test(c))
   if (chars.length === 0 || chars.length > 4) return null
-  const nums = pinyin(chars.join(''), { toneType: 'num', type: 'array' })
-  const marks = pinyin(chars.join(''), { toneType: 'symbol', type: 'array' })
+  const nums = toPinyinCharsNumeric(chars.join(''))
+  const marks = toPinyinChars(chars.join(''))
   if (nums.length !== chars.length) return null
   const charIndex = Math.floor(Math.random() * chars.length)
   const m = /([0-9])$/.exec(nums[charIndex] ?? '')

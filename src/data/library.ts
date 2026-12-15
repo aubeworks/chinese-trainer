@@ -3455,6 +3455,62 @@ const defs: LibraryPackDef[] = [
     entries: [],
   },
   {
+    id: 'lib-nk-raw',
+    name: 'NK生の話し言葉: 現場のひとこと',
+    description: '言いよどみ・言い直し・省略・遠回しな断り・愚痴・俗語など、中国側の生の話し方。ニュアンスの解説付き',
+    icon: '🎙️',
+    color: '#0f4c81',
+    entries: [],
+  },
+  {
+    id: 'lib-nk-rawtalk',
+    name: 'NK生の会話スクリプト(言いよどみ・脱線あり)',
+    description: '現場・技術会議・商談・車内や食事の席で、脱線や聞き返しが混じる会話100本。要点と表現の解説付き',
+    icon: '🗯️',
+    color: '#0f4c81',
+    entries: [],
+  },
+  {
+    id: 'lib-nk-gist',
+    name: 'NK要点つかみ: まとまらない発言の通訳',
+    description: '一人が長々と話す、まとまりのない発言100本。要点を自分でまとめてから答え合わせする練習用',
+    icon: '🎯',
+    color: '#0f4c81',
+    entries: [],
+  },
+  {
+    id: 'lib-nk-speech',
+    name: 'NK長い発話: 逐次通訳スピーチ',
+    description: '工場紹介・技術説明・挨拶・報告など、500〜850字の長い発話50本。通訳メモの例付き',
+    icon: '🎤',
+    color: '#0f4c81',
+    entries: [],
+  },
+  {
+    id: 'lib-nk-wechat',
+    name: 'NK WeChat業務連絡',
+    description: '日程調整・写真付きの不具合連絡・催促・短い返事など、WeChatの文面',
+    icon: '💚',
+    color: '#0f4c81',
+    entries: [],
+  },
+  {
+    id: 'lib-nk-travel',
+    name: 'NK同行中の移動・トラブル対応',
+    description: '高鉄・配車・決済・急病・紛失・警察など、同行中に起きる困りごとの対応',
+    icon: '🚄',
+    color: '#0f4c81',
+    entries: [],
+  },
+  {
+    id: 'lib-nk-plant',
+    name: 'NK樹脂工場の設備・運転・保全',
+    description: 'エポキシ樹脂の製造工程・運転条件・異常対応・保全の用語と現場の会話',
+    icon: '🏭',
+    color: '#0f4c81',
+    entries: [],
+  },
+  {
     id: 'lib-semi',
     name: '半導体材料',
     description: 'ウェハー・前工程・後工程・材料/薬品/ガスの専門用語',
@@ -3744,7 +3800,7 @@ export function getLibraryPack(id: string): { pack: Pack; items: Item[] } | null
     def.name
   )
   const items: Item[] = []
-  const push = (id: string, [t, category, subcategory, zh, ja, difficulty, tags, source]: Entry) => {
+  const push = (id: string, [t, category, subcategory, zh, ja, difficulty, tags, source, memo]: Entry) => {
     const item = normalizeItem(
       {
         id,
@@ -3755,7 +3811,8 @@ export function getLibraryPack(id: string): { pack: Pack; items: Item[] } | null
         ja,
         difficulty,
         tags: tags ?? [],
-        source: source ?? 'ライブラリ',
+        source: source || 'ライブラリ',
+        memo: memo ?? '',
         author: 'Claude',
       },
       pack.id
