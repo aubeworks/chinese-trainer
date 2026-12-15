@@ -19,6 +19,10 @@ import { entries as libNkPresent } from './lib-nk-present'
 import { entries as libNkQc } from './lib-nk-qc'
 import { entries as libNkSafety } from './lib-nk-safety'
 import { entries as libNkCompanies } from './lib-nk-companies'
+import { entries as libNkNewsA } from './lib-nk-news-a'
+import { entries as libNkNewsB } from './lib-nk-news-b'
+import { entries as libNkNewsC } from './lib-nk-news-c'
+import { entries as libNkNewsD } from './lib-nk-news-d'
 import { entries as libColloquial } from './lib-colloquial'
 import { entries as libNews } from './lib-news'
 import { entries as libChem } from './lib-chem'
@@ -106,4 +110,10 @@ export const EXTRA_PARTS: Record<string, ExtraPart[]> = {
   'lib-nk-qc': [{ key: 'x1', entries: libNkQc }],
   'lib-nk-safety': [{ key: 'x1', entries: libNkSafety }],
   'lib-nk-companies': [{ key: 'x1', entries: libNkCompanies }],
+  'lib-nk-news': [
+    { key: 'x1a', entries: libNkNewsA },
+    { key: 'x1b', entries: libNkNewsB },
+    { key: 'x1c', entries: libNkNewsC },
+    { key: 'x1d', entries: libNkNewsD },
+  ],
 }

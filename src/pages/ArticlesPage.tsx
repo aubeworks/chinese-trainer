@@ -6,16 +6,32 @@ import SpeedSelector from '../components/SpeedSelector'
 import ParagraphInterpreter from '../components/ParagraphInterpreter'
 import { useApp } from '../store/AppContext'
 import { cancelSpeech, speakZh } from '../services/speech'
-import { parseSpeakerLabel, splitParagraphs, splitSentences } from '../utils'
+import { parseSpeakerLabel, sortPacksNkFirst, splitParagraphs, splitSentences, splitSourceLinks } from '../utils'
 import { toPinyin } from '../services/pinyin'
 
 export default function ArticlesPage() {
-  const { items, settings, updateSettings, updateItem, addToQueue, recordStudy } = useApp()
+  const { items, packs, settings, updateSettings, updateItem, addToQueue, recordStudy } = useApp()
   const [params, setParams] = useSearchParams()
   const selectedId = params.get('id')
+  const packFilter = params.get('pack') ?? ''
 
   const articles = useMemo(() => items.filter((i) => i.type === 'article'), [items])
   const article = articles.find((a) => a.id === selectedId) ?? null
+
+  // 一覧の教材パック絞り込み(長文を含むパックだけを選択肢に出す)
+  const articlePacks = useMemo(() => {
+    const counts = new Map<string, number>()
+    for (const a of articles) counts.set(a.packId, (counts.get(a.packId) ?? 0) + 1)
+    return sortPacksNkFirst(packs.filter((p) => counts.has(p.id))).map((p) => ({
+      id: p.id,
+      label: `${p.icon} ${p.name}(${counts.get(p.id)})`,
+    }))
+  }, [articles, packs])
+  const listed = packFilter ? articles.filter((a) => a.packId === packFilter) : articles
+
+  /** 絞り込みを保ったまま、開く長文を切り替える(null=一覧へ) */
+  const openArticle = (id: string | null) =>
+    setParams({ ...(packFilter ? { pack: packFilter } : {}), ...(id ? { id } : {}) })
 
   const [playingKey, setPlayingKey] = useState<string | null>(null)
   const [interpOpen, setInterpOpen] = useState(false)
@@ -68,13 +84,31 @@ export default function ArticlesPage() {
     return (
       <div className="page">
         <div className="btn-row" style={{ marginBottom: 12 }}>
-          <button type="button" className="btn btn-sm" onClick={() => { stop(); setParams({}) }}>
+          <button type="button" className="btn btn-sm" onClick={() => { stop(); openArticle(null) }}>
             ← 長文一覧へ
           </button>
         </div>
         <h1 className="page-title">
           {article.subcategory || parseSpeakerLabel(article.ja.split('\n')[0]).text.slice(0, 30) || '長文'}
         </h1>
+
+        {/* 出典(URLがある教材のみ) */}
+        {article.source.includes('http') && (
+          <p className="page-sub">
+            出典: {splitSourceLinks(article.source).map((s, i) =>
+              s.url ? (
+                <a key={i} href={s.url} target="_blank" rel="noopener noreferrer">
+                  元記事を開く ↗{' '}
+                </a>
+              ) : (
+                <span key={i}>{s.text} </span>
+              )
+            )}
+            {article.packId === 'lib-nk-news' && (
+              <><br />記事の事実をもとに学習用に書き下ろした文章です(原文の転載ではありません)。</>
+            )}
+          </p>
+        )}
 
         <div className="btn-row" style={{ marginBottom: 16 }}>
           <button
@@ -184,19 +218,35 @@ export default function ArticlesPage() {
         </Link>
       </div>
 
-      {articles.length === 0 ? (
+      {articlePacks.length > 1 && (
+        <select
+          aria-label="教材パックで絞り込み"
+          value={packFilter}
+          onChange={(e) => setParams(e.target.value ? { pack: e.target.value } : {})}
+          style={{ marginBottom: 14, maxWidth: '100%' }}
+        >
+          <option value="">すべての長文({articles.length})</option>
+          {articlePacks.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.label}
+            </option>
+          ))}
+        </select>
+      )}
+
+      {listed.length === 0 ? (
         <EmptyState
           icon="📰"
           message="長文教材がありません"
           hint="貼り付け読み上げやRSSから長文を保存できます"
         />
       ) : (
-        articles.map((a) => (
+        listed.map((a) => (
           <div
             key={a.id}
             className="item-card"
             style={{ cursor: 'pointer' }}
-            onClick={() => setParams({ id: a.id })}
+            onClick={() => openArticle(a.id)}
           >
             {a.subcategory && <div style={{ fontWeight: 700, marginBottom: 2 }}>{a.subcategory}</div>}
             <div className="zh-text" style={{ fontSize: '1.1rem' }}>

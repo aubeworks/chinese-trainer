@@ -43,6 +43,7 @@ const NK_ORDER = [
   'lib-nk-safety',
   'lib-nk-companies',
   'lib-nk-articles',
+  'lib-nk-news',
 ]
 
 /** 教材パックを表示用に並べる(名前が「NK」で始まる業務用パックを決まった順で先頭に。他は元の順) */
@@ -121,6 +122,15 @@ export function splitSentences(text: string): string[] {
     .split(/(?<=[。!?!?;;…])/)
     .map((s) => s.trim())
     .filter((s) => s.length > 0)
+}
+
+/** 出典の文字列を、URL部分とそれ以外に分ける(リンク表示用) */
+export function splitSourceLinks(source: string): { text: string; url: string | null }[] {
+  return source
+    .split(/(https?:\/\/\S+)/)
+    .map((s) => s.trim())
+    .filter((s) => s.length > 0)
+    .map((s) => ({ text: s, url: /^https?:\/\//.test(s) ? s : null }))
 }
 
 /** 会話スクリプトの話者ラベル(段落の先頭の【日方】【中方】【日本側】【中国側】) */

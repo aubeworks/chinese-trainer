@@ -3447,6 +3447,14 @@ const defs: LibraryPackDef[] = [
     entries: [],
   },
   {
+    id: 'lib-nk-news',
+    name: 'NKニュース長文: 中国の業界ニュース50',
+    description: '中国のニュースサイト50記事(2025〜2026年)の事実をもとに書き下ろした長文。出典リンク付き',
+    icon: '📰',
+    color: '#0f4c81',
+    entries: [],
+  },
+  {
     id: 'lib-semi',
     name: '半導体材料',
     description: 'ウェハー・前工程・後工程・材料/薬品/ガスの専門用語',
@@ -3736,7 +3744,7 @@ export function getLibraryPack(id: string): { pack: Pack; items: Item[] } | null
     def.name
   )
   const items: Item[] = []
-  const push = (id: string, [t, category, subcategory, zh, ja, difficulty, tags]: Entry) => {
+  const push = (id: string, [t, category, subcategory, zh, ja, difficulty, tags, source]: Entry) => {
     const item = normalizeItem(
       {
         id,
@@ -3747,7 +3755,7 @@ export function getLibraryPack(id: string): { pack: Pack; items: Item[] } | null
         ja,
         difficulty,
         tags: tags ?? [],
-        source: 'ライブラリ',
+        source: source ?? 'ライブラリ',
         author: 'Claude',
       },
       pack.id
