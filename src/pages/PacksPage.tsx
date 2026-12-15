@@ -5,7 +5,7 @@ import EmptyState from '../components/EmptyState'
 import { useApp } from '../store/AppContext'
 import { exportPack, importFile } from '../services/importExport'
 import { LIBRARY_INDEX, getLibraryPack } from '../data/library'
-import { downloadFile } from '../utils'
+import { downloadFile, sortPacksNkFirst } from '../utils'
 import type { Pack } from '../types'
 
 const ICON_CHOICES = ['📦', '💼', '🧪', '📰', '💬', '✈️', '🎬', '📖', '🏭', '🚢']
@@ -283,7 +283,7 @@ export default function PacksPage() {
       {packs.length === 0 ? (
         <EmptyState message="教材パックがありません" hint="新規作成またはインポートしてください" />
       ) : (
-        packs.map((pack) => (
+        sortPacksNkFirst(packs).map((pack) => (
           <div key={pack.id} className="card" style={{ marginBottom: 10, borderLeft: `5px solid ${pack.color}` }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <span style={{ fontSize: '1.5rem' }}>{pack.icon}</span>

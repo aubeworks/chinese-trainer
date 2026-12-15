@@ -39,6 +39,9 @@ export default function ListenPage() {
 
   const current = player.current
   const isShadow = settings.playMode === 'shadow'
+  const isInterp = settings.playMode === 'interp-ja-zh' || settings.playMode === 'interp-zh-ja'
+  // 通訳練習・シャドーイング共通: ポーズのある再生モード
+  const hasPause = isShadow || isInterp
 
   // シャドーイング: ポーズ残り時間のカウントダウン
   useEffect(() => {
@@ -116,7 +119,11 @@ export default function ListenPage() {
   }
 
   // シャドーイングで文字を隠すか(再確認再生では表示する)
-  const hideText = isShadow && settings.shadowHideText && player.playing && player.shadowPhase !== 'confirm'
+  const answering = player.playing && player.shadowPhase !== 'confirm' && player.shadowPhase !== 'none'
+  const hideText = hasPause && settings.shadowHideText && player.playing && player.shadowPhase !== 'confirm'
+  // 通訳練習中は、模範訳(訳出先の言語)を答え合わせまで隠す
+  const showZh = !(isInterp && answering && settings.playMode === 'interp-ja-zh')
+  const showJa = !(isInterp && answering && settings.playMode === 'interp-zh-ja')
 
   return (
     <div className="page player-page">
@@ -143,6 +150,14 @@ export default function ListenPage() {
                 {player.shadowPhase === 'confirm' && '✅ 答え合わせ'}
               </div>
             )}
+            {isInterp && player.playing && (
+              <div className={`shadow-status ${player.shadowPhase}`}>
+                {player.shadowPhase === 'speak' && '🎧 原文を聞いてください'}
+                {player.shadowPhase === 'pause' &&
+                  `🗣 ${settings.playMode === 'interp-ja-zh' ? '中国語' : '日本語'}に通訳してください(あと ${pauseLeft} 秒)`}
+                {player.shadowPhase === 'confirm' && '✅ 模範訳'}
+              </div>
+            )}
 
             {hideText ? (
               <div className="zh-text" style={{ color: 'var(--text-muted)' }}>
@@ -150,9 +165,9 @@ export default function ListenPage() {
               </div>
             ) : (
               <>
-                <div className="zh-text">{current.zh}</div>
-                <div className="pinyin-text">{current.pinyin}</div>
-                <div className="ja-text">{current.ja}</div>
+                {showZh && <div className="zh-text">{current.zh}</div>}
+                {showZh && <div className="pinyin-text">{current.pinyin}</div>}
+                {showJa && <div className={showZh ? 'ja-text' : 'zh-text'}>{current.ja}</div>}
               </>
             )}
             <div>
@@ -231,32 +246,34 @@ export default function ListenPage() {
           <VoiceSelector value={settings.voiceURI} onChange={(voiceURI) => updateSettings({ voiceURI })} />
         </div>
 
-        {/* シャドーイング専用オプション */}
-        {isShadow && (
+        {/* シャドーイング・通訳練習のオプション */}
+        {hasPause && (
           <div className="player-options" style={{ marginTop: 8 }}>
             <select
               value={settings.shadowPauseScale}
               onChange={(e) => updateSettings({ shadowPauseScale: Number(e.target.value) })}
               style={{ width: 'auto' }}
-              aria-label="復唱ポーズの長さ"
+              aria-label="ポーズの長さ"
             >
               <option value={0.8}>ポーズ短め</option>
               <option value={1.2}>ポーズ標準</option>
               <option value={1.6}>ポーズ長め</option>
             </select>
-            <button
-              type="button"
-              className={`btn btn-sm ${settings.shadowRepeat ? 'active' : ''}`}
-              onClick={() => updateSettings({ shadowRepeat: !settings.shadowRepeat })}
-              title="復唱後にもう一度再生して答え合わせ"
-            >
-              ✅ 再確認再生
-            </button>
+            {isShadow && (
+              <button
+                type="button"
+                className={`btn btn-sm ${settings.shadowRepeat ? 'active' : ''}`}
+                onClick={() => updateSettings({ shadowRepeat: !settings.shadowRepeat })}
+                title="復唱後にもう一度再生して答え合わせ"
+              >
+                ✅ 再確認再生
+              </button>
+            )}
             <button
               type="button"
               className={`btn btn-sm ${settings.shadowHideText ? 'active' : ''}`}
               onClick={() => updateSettings({ shadowHideText: !settings.shadowHideText })}
-              title="再生・復唱中は文字を隠す(耳だけで復唱する上級モード)"
+              title="再生中・ポーズ中は文字を隠す(耳だけで聞き取る上級モード)"
             >
               🙈 文字を隠す
             </button>

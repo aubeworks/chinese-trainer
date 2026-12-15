@@ -2,6 +2,15 @@
 // IDは「パックID-キー-連番」で採番されるため、各パートは互いに独立している。
 // 今後追加するときは既存パートを並べ替えず、新しいキー(x2 など)のファイルを足すこと。
 import type { Entry } from '../libraryTypes'
+import { entries as libNkEpoxy } from './lib-nk-epoxy'
+import { entries as libNkProps } from './lib-nk-props'
+import { entries as libNkApps } from './lib-nk-apps'
+import { entries as libNkTech } from './lib-nk-tech'
+import { entries as libNkSales } from './lib-nk-sales'
+import { entries as libNkNumbers } from './lib-nk-numbers'
+import { entries as libNkInterp } from './lib-nk-interp'
+import { entries as libNkArticlesA } from './lib-nk-articles-a'
+import { entries as libNkArticlesB } from './lib-nk-articles-b'
 import { entries as libColloquial } from './lib-colloquial'
 import { entries as libNews } from './lib-news'
 import { entries as libChem } from './lib-chem'
@@ -75,4 +84,12 @@ export const EXTRA_PARTS: Record<string, ExtraPart[]> = {
   'pack-chemistry': [{ key: 'x1', entries: packChemistry }],
   'pack-daily': [{ key: 'x1', entries: packDaily }],
   'pack-sales': [{ key: 'x1', entries: packSales }],
+  'lib-nk-epoxy': [{ key: 'x1', entries: libNkEpoxy }],
+  'lib-nk-props': [{ key: 'x1', entries: libNkProps }],
+  'lib-nk-apps': [{ key: 'x1', entries: libNkApps }],
+  'lib-nk-tech': [{ key: 'x1', entries: libNkTech }],
+  'lib-nk-sales': [{ key: 'x1', entries: libNkSales }],
+  'lib-nk-numbers': [{ key: 'x1', entries: libNkNumbers }],
+  'lib-nk-interp': [{ key: 'x1', entries: libNkInterp }],
+  'lib-nk-articles': [{ key: 'x1a', entries: libNkArticlesA }, { key: 'x1b', entries: libNkArticlesB }],
 }

@@ -251,6 +251,37 @@ export function usePlayer(options: PlayerOptions): Player {
         setShadowPhase('none')
         break
       }
+      case 'interp-ja-zh':
+      case 'interp-zh-ja': {
+        // 通訳練習: 原文を再生 → 通訳ポーズ → 模範訳を再生
+        if (!item.ja.trim()) {
+          // 日本語訳のない教材は通訳できないので中国語だけ流す
+          await speakZh(item.zh, o.rate, o.voiceURI)
+          break
+        }
+        const fromJa = o.mode === 'interp-ja-zh'
+        setShadowPhase('speak')
+        const t0 = Date.now()
+        if (fromJa) await speakJa(item.ja, o.rate)
+        else await speakZh(item.zh, o.rate, o.voiceURI)
+        const measured = Date.now() - t0
+        if (!alive()) return
+        const estimated = ((fromJa ? item.ja.length * 250 : item.zh.length * 320) / (o.rate || 1))
+        // 通訳は復唱より時間がかかるため、シャドーイングより長めのポーズを取る
+        const pauseMs = Math.max(measured, estimated) * (o.shadowPauseScale ?? 1.2) * 1.5 + 1500
+        setShadowPhase('pause')
+        setPauseUntil(Date.now() + pauseMs)
+        await sleep(pauseMs)
+        setPauseUntil(null)
+        if (!alive()) return
+        setShadowPhase('confirm')
+        if (fromJa) await speakZh(item.zh, o.rate, o.voiceURI)
+        else await speakJa(item.ja, o.rate)
+        if (!alive()) return
+        await sleep(600)
+        setShadowPhase('none')
+        break
+      }
     }
   }, [])
 

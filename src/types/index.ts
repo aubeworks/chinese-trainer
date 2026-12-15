@@ -11,7 +11,7 @@ export type SrsStatus = 'new' | 'review' | 'mastered'
 export type SrsGrade = 'again' | 'good' | 'easy'
 
 /** 再生モード */
-export type PlayMode = 'zh-ja-zh' | 'zh' | 'zh3' | 'fast' | 'shadow'
+export type PlayMode = 'zh-ja-zh' | 'zh' | 'zh3' | 'fast' | 'shadow' | 'interp-ja-zh' | 'interp-zh-ja'
 
 /** テーマ */
 export type ThemeMode = 'light' | 'dark' | 'auto'
@@ -189,6 +189,8 @@ export const PLAY_MODE_LABELS: Record<PlayMode, string> = {
   zh3: '中国語3回',
   fast: '高速中国語',
   shadow: 'シャドーイング',
+  'interp-ja-zh': '通訳練習(日→中)',
+  'interp-zh-ja': '通訳練習(中→日)',
 }
 
 /** データバージョン(JSON互換性管理用) */

@@ -2,6 +2,7 @@
 // 値は useSourceItems の ?src= と同じ形式:
 //   all / queue / srs / weak / favorite / pack:<id> / playlist:<id>
 import { useApp } from '../store/AppContext'
+import { sortPacksNkFirst } from '../utils'
 
 interface Props {
   value: string
@@ -26,7 +27,7 @@ export default function SourceSelector({ value, onChange }: Props) {
       <option value="favorite">★ お気に入り</option>
       {packs.length > 0 && (
         <optgroup label="教材パック">
-          {packs.map((p) => (
+          {sortPacksNkFirst(packs).map((p) => (
             <option key={p.id} value={`pack:${p.id}`}>
               {p.icon} {p.name}
             </option>

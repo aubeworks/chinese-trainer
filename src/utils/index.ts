@@ -27,6 +27,12 @@ export function daysLater(n: number): string {
   return d.toISOString()
 }
 
+/** 教材パックを表示用に並べる(名前が「NK」で始まる業務用パックを先頭に。他は元の順) */
+export function sortPacksNkFirst<T extends { name: string }>(packs: T[]): T[] {
+  const nk = packs.filter((p) => p.name.startsWith('NK'))
+  return nk.length ? [...nk, ...packs.filter((p) => !p.name.startsWith('NK'))] : packs
+}
+
 /** 配列をシャッフルした新しい配列を返す(Fisher-Yates) */
 export function shuffled<T>(arr: T[]): T[] {
   const a = [...arr]

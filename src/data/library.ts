@@ -3333,6 +3333,71 @@ const packArticlesExtraEntries: Entry[] = [
 ]
 
 const defs: LibraryPackDef[] = [
+  // ---- NK: 日本化薬 エポキシ樹脂事業の同行通訳・技術コンサル向け(内容は extra/lib-nk-*.ts) ----
+  {
+    id: 'lib-nk-epoxy',
+    name: 'NKエポキシ樹脂・硬化剤・添加剤の語彙',
+    description: '樹脂の骨格・硬化剤・促進剤・フィラー・難燃剤など材料そのものの用語',
+    icon: '🧴',
+    color: '#0f4c81',
+    entries: [],
+  },
+  {
+    id: 'lib-nk-props',
+    name: 'NK物性・評価・信頼性試験',
+    description: 'エポキシ当量・溶融粘度・Tg・塩素量・誘電特性・信頼性試験・分析機器',
+    icon: '📏',
+    color: '#0f4c81',
+    entries: [],
+  },
+  {
+    id: 'lib-nk-apps',
+    name: 'NK半導体パッケージ・基板・CFRP用途',
+    description: '封止材の成形・パッケージ形態・銅張積層板・プリプレグ・CFRP・不良モード',
+    icon: '🔲',
+    color: '#0f4c81',
+    entries: [],
+  },
+  {
+    id: 'lib-nk-tech',
+    name: 'NK技術打ち合わせ・不具合解析',
+    description: '日本人技術者と中国人技術者の打ち合わせ・現場での不具合調査の実践フレーズ',
+    icon: '🛠️',
+    color: '#0f4c81',
+    entries: [],
+  },
+  {
+    id: 'lib-nk-sales',
+    name: 'NK製品紹介・技術営業トーク',
+    description: '低塩素・ハロゲンフリー難燃・高耐熱など製品の特長を説明するトーク',
+    icon: '🗣️',
+    color: '#0f4c81',
+    entries: [],
+  },
+  {
+    id: 'lib-nk-numbers',
+    name: 'NK数字・単位・データ読み上げ',
+    description: 'ppm・g/eq・mPa·s・℃・%などの数値とデータ比較を正確に言う練習',
+    icon: '🔢',
+    color: '#0f4c81',
+    entries: [],
+  },
+  {
+    id: 'lib-nk-interp',
+    name: 'NK通訳スキル・同形異義語・同行通訳',
+    description: '通訳者の定型表現・聞き返し・日中同形異義語・工場同行や移動中の通訳',
+    icon: '🎙️',
+    color: '#0f4c81',
+    entries: [],
+  },
+  {
+    id: 'lib-nk-articles',
+    name: 'NK長文: 業界解説・技術メール',
+    description: 'エポキシ樹脂と電子材料の業界解説・技術メール・報告書の長文',
+    icon: '📑',
+    color: '#0f4c81',
+    entries: [],
+  },
   {
     id: 'lib-semi',
     name: '半導体材料',

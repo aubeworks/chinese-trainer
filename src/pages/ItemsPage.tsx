@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import ItemCard from '../components/ItemCard'
 import EmptyState from '../components/EmptyState'
 import { useApp } from '../store/AppContext'
+import { sortPacksNkFirst } from '../utils'
 import { TYPE_LABELS, DIFFICULTY_LABELS, type ItemType } from '../types'
 
 const PAGE_SIZE = 50
@@ -58,7 +59,7 @@ export default function ItemsPage() {
         />
         <select value={packId} onChange={(e) => setPackId(e.target.value)}>
           <option value="">全パック</option>
-          {packs.map((p) => (
+          {sortPacksNkFirst(packs).map((p) => (
             <option key={p.id} value={p.id}>
               {p.name}
             </option>

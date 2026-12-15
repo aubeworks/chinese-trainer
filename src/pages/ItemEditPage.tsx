@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useApp } from '../store/AppContext'
+import { sortPacksNkFirst } from '../utils'
 import { toPinyin } from '../services/pinyin'
 import { speakZh } from '../services/speech'
 import { DIFFICULTY_LABELS, TYPE_LABELS, type ItemType, type SrsStatus, SRS_LABELS } from '../types'
@@ -134,7 +135,7 @@ export default function ItemEditPage() {
           <label>教材パック</label>
           <select value={packId} onChange={(e) => setPackId(e.target.value)}>
             <option value="">未所属</option>
-            {packs.map((p) => (
+            {sortPacksNkFirst(packs).map((p) => (
               <option key={p.id} value={p.id}>
                 {p.name}
               </option>
