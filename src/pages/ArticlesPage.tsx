@@ -1,11 +1,12 @@
-// 長文画面: 長文教材の一覧と、段落・文単位での表示/再生
+// 長文画面: 長文教材の一覧と、段落・文単位での表示/再生、段落ごとの通訳練習
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import EmptyState from '../components/EmptyState'
 import SpeedSelector from '../components/SpeedSelector'
+import ParagraphInterpreter from '../components/ParagraphInterpreter'
 import { useApp } from '../store/AppContext'
 import { cancelSpeech, speakZh } from '../services/speech'
-import { splitParagraphs, splitSentences } from '../utils'
+import { parseSpeakerLabel, splitParagraphs, splitSentences } from '../utils'
 import { toPinyin } from '../services/pinyin'
 
 export default function ArticlesPage() {
@@ -17,19 +18,22 @@ export default function ArticlesPage() {
   const article = articles.find((a) => a.id === selectedId) ?? null
 
   const [playingKey, setPlayingKey] = useState<string | null>(null)
+  const [interpOpen, setInterpOpen] = useState(false)
   const tokenRef = useRef(0)
 
-  // 段落ごとに 中国語/ピンイン/日本語 を対応付ける
+  // 別の長文を開いたら通訳練習パネルは閉じる
+  useEffect(() => setInterpOpen(false), [selectedId])
+
+  // 段落ごとに 中国語/ピンイン/日本語 を対応付ける(会話スクリプトの話者ラベルは外して保持)
   const paragraphs = useMemo(() => {
     if (!article) return []
     const zhParas = splitParagraphs(article.zh)
     const jaParas = splitParagraphs(article.ja)
-    return zhParas.map((zh, i) => ({
-      zh,
-      sentences: splitSentences(zh),
-      pinyin: toPinyin(zh),
-      ja: jaParas[i] ?? '',
-    }))
+    return zhParas.map((rawZh, i) => {
+      const { speaker, text: zh } = parseSpeakerLabel(rawZh)
+      const { text: ja } = parseSpeakerLabel(jaParas[i] ?? '')
+      return { zh, ja, speaker, sentences: splitSentences(zh), pinyin: toPinyin(zh) }
+    })
   }, [article])
 
   useEffect(() => {
@@ -68,7 +72,9 @@ export default function ArticlesPage() {
             ← 長文一覧へ
           </button>
         </div>
-        <h1 className="page-title">{article.ja.split('\n')[0].slice(0, 30) || '長文'}</h1>
+        <h1 className="page-title">
+          {article.subcategory || parseSpeakerLabel(article.ja.split('\n')[0]).text.slice(0, 30) || '長文'}
+        </h1>
 
         <div className="btn-row" style={{ marginBottom: 16 }}>
           <button
@@ -79,6 +85,16 @@ export default function ArticlesPage() {
             }
           >
             {playingKey === 'all' ? '⏸ 停止' : '▶ 全文再生'}
+          </button>
+          <button
+            type="button"
+            className={`btn ${interpOpen ? 'active' : ''}`}
+            onClick={() => {
+              stop()
+              setInterpOpen((v) => !v)
+            }}
+          >
+            🗣 段落ごとに通訳練習
           </button>
           <SpeedSelector value={settings.rate} onChange={(rate) => updateSettings({ rate })} />
           <button
@@ -96,10 +112,26 @@ export default function ArticlesPage() {
           </Link>
         </div>
 
+        {/* 段落ごとの通訳練習(開いている間は答えが見えないよう本文を隠す) */}
+        {interpOpen && (
+          <ParagraphInterpreter
+            paragraphs={paragraphs}
+            rate={settings.rate}
+            voiceURI={settings.voiceURI}
+            pauseScale={settings.shadowPauseScale}
+            hideSource={settings.shadowHideText}
+            onPauseScaleChange={(shadowPauseScale) => updateSettings({ shadowPauseScale })}
+            onHideSourceChange={(shadowHideText) => updateSettings({ shadowHideText })}
+            onFinish={() => recordStudy([article.id])}
+            onClose={() => setInterpOpen(false)}
+          />
+        )}
+
         {/* 段落ごと: 中国語 → ピンイン → 日本語 */}
-        {paragraphs.map((p, pi) => (
+        {!interpOpen && paragraphs.map((p, pi) => (
           <div key={pi} className="paragraph-block">
             <div className="btn-row" style={{ marginBottom: 8 }}>
+              {p.speaker && <span className="badge">{p.speaker === 'ja' ? '日本側' : '中国側'}</span>}
               <button
                 type="button"
                 className="btn btn-sm"
@@ -166,6 +198,7 @@ export default function ArticlesPage() {
             style={{ cursor: 'pointer' }}
             onClick={() => setParams({ id: a.id })}
           >
+            {a.subcategory && <div style={{ fontWeight: 700, marginBottom: 2 }}>{a.subcategory}</div>}
             <div className="zh-text" style={{ fontSize: '1.1rem' }}>
               {a.zh.slice(0, 40)}…
             </div>

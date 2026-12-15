@@ -27,9 +27,31 @@ export function daysLater(n: number): string {
   return d.toISOString()
 }
 
-/** 教材パックを表示用に並べる(名前が「NK」で始まる業務用パックを先頭に。他は元の順) */
-export function sortPacksNkFirst<T extends { name: string }>(packs: T[]): T[] {
-  const nk = packs.filter((p) => p.name.startsWith('NK'))
+/** NKパックの表示順(学習の流れ: 語彙 → 物性 → 用途 → 会話 → 応用) */
+const NK_ORDER = [
+  'lib-nk-epoxy',
+  'lib-nk-props',
+  'lib-nk-apps',
+  'lib-nk-tech',
+  'lib-nk-sales',
+  'lib-nk-numbers',
+  'lib-nk-interp',
+  'lib-nk-dialogues',
+  'lib-nk-present',
+  'lib-nk-consult',
+  'lib-nk-qc',
+  'lib-nk-safety',
+  'lib-nk-companies',
+  'lib-nk-articles',
+]
+
+/** 教材パックを表示用に並べる(名前が「NK」で始まる業務用パックを決まった順で先頭に。他は元の順) */
+export function sortPacksNkFirst<T extends { id: string; name: string }>(packs: T[]): T[] {
+  const rank = (p: T) => {
+    const i = NK_ORDER.indexOf(p.id)
+    return i === -1 ? NK_ORDER.length : i
+  }
+  const nk = packs.filter((p) => p.name.startsWith('NK')).sort((a, b) => rank(a) - rank(b))
   return nk.length ? [...nk, ...packs.filter((p) => !p.name.startsWith('NK'))] : packs
 }
 
@@ -99,6 +121,16 @@ export function splitSentences(text: string): string[] {
     .split(/(?<=[。!?!?;;…])/)
     .map((s) => s.trim())
     .filter((s) => s.length > 0)
+}
+
+/** 会話スクリプトの話者ラベル(段落の先頭の【日方】【中方】【日本側】【中国側】) */
+export const SPEAKER_LABEL = /^\s*【(日方|中方|日本側|中国側)】\s*/
+
+/** 段落先頭の話者ラベルを取り出す。'ja'=日本側、'zh'=中国側、null=ラベルなし */
+export function parseSpeakerLabel(paragraph: string): { speaker: 'ja' | 'zh' | null; text: string } {
+  const m = SPEAKER_LABEL.exec(paragraph)
+  if (!m) return { speaker: null, text: paragraph }
+  return { speaker: m[1] === '日方' || m[1] === '日本側' ? 'ja' : 'zh', text: paragraph.slice(m[0].length) }
 }
 
 /** テキストを段落単位に分割する */

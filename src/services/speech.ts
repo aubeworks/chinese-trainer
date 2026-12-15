@@ -64,7 +64,8 @@ export function speak(text: string, options: SpeakOptions = {}): Promise<void> {
       resolve()
       return
     }
-    const u = new SpeechSynthesisUtterance(text)
+    // 会話スクリプトの話者ラベル(【日方】など)は読み上げない
+    const u = new SpeechSynthesisUtterance(text.replace(/【(日方|中方|日本側|中国側)】/g, ''))
     u.lang = options.lang ?? 'zh-CN'
     u.rate = options.rate ?? 1.0
     if (options.voiceURI) {

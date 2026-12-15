@@ -11,6 +11,14 @@ import { entries as libNkNumbers } from './lib-nk-numbers'
 import { entries as libNkInterp } from './lib-nk-interp'
 import { entries as libNkArticlesA } from './lib-nk-articles-a'
 import { entries as libNkArticlesB } from './lib-nk-articles-b'
+import { entries as libNkTechX2 } from './lib-nk-tech-x2'
+import { entries as libNkDialoguesA } from './lib-nk-dialogues-a'
+import { entries as libNkDialoguesB } from './lib-nk-dialogues-b'
+import { entries as libNkConsult } from './lib-nk-consult'
+import { entries as libNkPresent } from './lib-nk-present'
+import { entries as libNkQc } from './lib-nk-qc'
+import { entries as libNkSafety } from './lib-nk-safety'
+import { entries as libNkCompanies } from './lib-nk-companies'
 import { entries as libColloquial } from './lib-colloquial'
 import { entries as libNews } from './lib-news'
 import { entries as libChem } from './lib-chem'
@@ -87,9 +95,15 @@ export const EXTRA_PARTS: Record<string, ExtraPart[]> = {
   'lib-nk-epoxy': [{ key: 'x1', entries: libNkEpoxy }],
   'lib-nk-props': [{ key: 'x1', entries: libNkProps }],
   'lib-nk-apps': [{ key: 'x1', entries: libNkApps }],
-  'lib-nk-tech': [{ key: 'x1', entries: libNkTech }],
+  'lib-nk-tech': [{ key: 'x1', entries: libNkTech }, { key: 'x2', entries: libNkTechX2 }],
   'lib-nk-sales': [{ key: 'x1', entries: libNkSales }],
   'lib-nk-numbers': [{ key: 'x1', entries: libNkNumbers }],
   'lib-nk-interp': [{ key: 'x1', entries: libNkInterp }],
   'lib-nk-articles': [{ key: 'x1a', entries: libNkArticlesA }, { key: 'x1b', entries: libNkArticlesB }],
+  'lib-nk-dialogues': [{ key: 'x1a', entries: libNkDialoguesA }, { key: 'x1b', entries: libNkDialoguesB }],
+  'lib-nk-consult': [{ key: 'x1', entries: libNkConsult }],
+  'lib-nk-present': [{ key: 'x1', entries: libNkPresent }],
+  'lib-nk-qc': [{ key: 'x1', entries: libNkQc }],
+  'lib-nk-safety': [{ key: 'x1', entries: libNkSafety }],
+  'lib-nk-companies': [{ key: 'x1', entries: libNkCompanies }],
 }
