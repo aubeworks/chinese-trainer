@@ -3463,6 +3463,14 @@ const defs: LibraryPackDef[] = [
     entries: [],
   },
   {
+    id: 'lib-nk-sjz',
+    name: 'NK石家庄の訛り・口語',
+    description: '石家庄での声調の聞こえ方、音の変化、沾・夜个儿・后晌などの地元の言葉、通訳者の聞き返し方。標準語の言い換え付き(聞き取り用)',
+    icon: '👂',
+    color: '#0f4c81',
+    entries: [],
+  },
+  {
     id: 'lib-nk-rawtalk',
     name: 'NK生の会話スクリプト(言いよどみ・脱線あり)',
     description: '現場・技術会議・商談・車内や食事の席で、脱線や聞き返しが混じる会話100本。要点と表現の解説付き',

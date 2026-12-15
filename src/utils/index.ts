@@ -39,6 +39,7 @@ const NK_ORDER = [
   'lib-nk-interp',
   'lib-nk-dialogues',
   'lib-nk-raw',
+  'lib-nk-sjz',
   'lib-nk-rawtalk',
   'lib-nk-gist',
   'lib-nk-speech',

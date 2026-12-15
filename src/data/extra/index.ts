@@ -35,6 +35,7 @@ import { entries as libNkSpeechA } from './lib-nk-speech-a'
 import { entries as libNkSpeechB } from './lib-nk-speech-b'
 import { entries as libNkWechat } from './lib-nk-wechat'
 import { entries as libNkTravel } from './lib-nk-travel'
+import { entries as libNkSjz } from './lib-nk-sjz'
 import { entries as libNkPlant } from './lib-nk-plant'
 import { entries as libColloquial } from './lib-colloquial'
 import { entries as libNews } from './lib-news'
@@ -143,6 +144,9 @@ export const EXTRA_PARTS: Record<string, ExtraPart[]> = {
   ],
   'lib-nk-wechat': [
     { key: 'x1', entries: libNkWechat },
+  ],
+  'lib-nk-sjz': [
+    { key: 'x1', entries: libNkSjz },
   ],
   'lib-nk-travel': [
     { key: 'x1', entries: libNkTravel },
